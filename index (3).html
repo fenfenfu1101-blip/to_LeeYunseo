@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤서에게 — Merry Christmas</title>
+<style>
+  :root { --night:#10182d; --ice:#dff4ff; --gold:#ffe7a3; --pink:#ffb8d0; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; width:100%; min-height:100%; }
+  body {
+    overflow:hidden; color:#fff; font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:radial-gradient(ellipse at 50% 85%, #263c62 0%, #17243f 38%, #0b1020 100%);
+  }
+  .sky { position:fixed; inset:0; overflow:hidden; }
+  .star { position:absolute; width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:twinkle 2.8s ease-in-out infinite alternate; }
+  .moon { position:absolute; top:8%;right:13%;width:78px;height:78px;border-radius:50%;background:#fff2c8;box-shadow:0 0 38px #fff2c855; }
+  .moon:after { content:"";position:absolute;top:-9px;left:18px;width:70px;height:70px;border-radius:50%;background:#10182d; }
+  .snow { position:absolute;top:-12px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite; }
+  .scene { position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px; }
+  .card { width:min(850px,94vw);text-align:center;position:relative;z-index:2;padding:42px 32px 35px;
+    border:1px solid #ffffff25;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff06);
+    backdrop-filter:blur(12px);box-shadow:0 24px 90px #0005;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both; }
+  .eyebrow { letter-spacing:.28em;font-size:12px;color:#c6e8ff;text-transform:uppercase; }
+  h1 { margin:13px 0 8px;font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.04em; }
+  h1 span { color:var(--gold);text-shadow:0 0 24px #ffe7a344; }
+  .subtitle { color:#d8e8fa;font-size:clamp(14px,2vw,18px);margin:0 0 20px; }
+  .illustration { width:min(410px,78vw);height:280px;margin:0 auto 14px;position:relative; }
+  .tree { position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:0;height:0;border-left:118px solid transparent;border-right:118px solid transparent;border-bottom:210px solid #3a987e;filter:drop-shadow(0 12px 10px #0003); }
+  .tree:before { content:"";position:absolute;left:-94px;top:58px;width:0;height:0;border-left:94px solid transparent;border-right:94px solid transparent;border-bottom:165px solid #277e6b; }
+  .trunk { position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:42px;height:45px;background:#9b6848;border-radius:8px; }
+  .ornament { position:absolute;width:14px;height:14px;border-radius:50%;box-shadow:0 0 13px currentColor;animation:swing 3s ease-in-out infinite; }
+  .topper { position:absolute;left:50%;top:18px;transform:translateX(-50%);font-size:32px;color:#ffe7a3;filter:drop-shadow(0 0 12px #ffe7a3);animation:glow 2s infinite alternate; }
+  .penguin { position:absolute;left:calc(50% - 155px);bottom:18px;width:86px;height:108px;background:#202b43;border-radius:48% 48% 42% 42%;animation:bob 3.2s ease-in-out infinite; }
+  .penguin .belly { position:absolute;left:13px;bottom:8px;width:60px;height:70px;background:#fff5e8;border-radius:50%; }
+  .penguin .eye { position:absolute;top:30px;width:7px;height:9px;background:#172033;border-radius:50%;z-index:2; }
+  .penguin .eye.left {left:25px}.penguin .eye.right{right:25px}
+  .penguin .beak {position:absolute;top:42px;left:36px;width:14px;height:10px;background:#ffbd67;clip-path:polygon(0 0,100% 0,50% 100%);}
+  .penguin .scarf {position:absolute;top:49px;left:3px;width:80px;height:13px;background:#ff8da9;border-radius:10px;z-index:3;transform:rotate(-5deg);}
+  .penguin .scarf:after {content:"";position:absolute;right:12px;top:8px;width:13px;height:28px;background:#ff8da9;border-radius:7px;transform:rotate(-8deg);}
+  .gift { position:absolute;right:calc(50% - 175px);bottom:15px;font-size:72px;filter:drop-shadow(0 8px 12px #0003);animation:giftbounce 2.6s ease-in-out infinite; }
+  .message { max-width:600px;margin:0 auto;color:#f1f6ff;font-size:clamp(16px,2vw,19px);line-height:1.95;opacity:0;transform:translateY(14px);animation:fadeIn 1.2s .8s forwards; }
+  .message strong { color:#ffe7a3;font-weight:700; }
+  .wish { margin:20px 0 0;color:#c6e8ff;font-size:14px;letter-spacing:.06em;opacity:0;animation:fadeIn 1s 1.5s forwards; }
+  .button { margin-top:25px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff12;color:#fff;padding:12px 24px;font-size:14px;cursor:pointer;transition:.25s; }
+  .button:hover {background:#ffffff25;transform:translateY(-2px);box-shadow:0 8px 25px #0002;}
+  .hidden-note {display:none;margin:18px auto 0;max-width:520px;color:#ffe7d1;line-height:1.8;animation:fadeIn .8s forwards;}
+  .footer {margin-top:28px;font-size:11px;color:#aabbd5;letter-spacing:.12em;}
+  @keyframes fall {to{transform:translateY(110vh) translateX(30px);}}
+  @keyframes twinkle {to{opacity:.15;transform:scale(.5)}}
+  @keyframes rise {from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes fadeIn {to{opacity:1;transform:translateY(0)}}
+  @keyframes bob {0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+  @keyframes swing {0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  @keyframes glow {to{filter:drop-shadow(0 0 22px #ffe7a3)}}
+  @keyframes giftbounce {0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+  @media(max-width:600px){.card{padding:30px 20px;border-radius:24px}.illustration{height:235px}.tree{border-left-width:95px;border-right-width:95px;border-bottom-width:175px}.tree:before{left:-76px;top:48px;border-left-width:76px;border-right-width:76px;border-bottom-width:138px}.penguin{left:calc(50% - 130px);transform:scale(.82);transform-origin:bottom}.gift{right:calc(50% - 145px);font-size:58px}.moon{width:52px;height:52px}.moon:after{width:47px;height:47px;left:12px;top:-6px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"><div class="moon"></div></div>
+<main class="scene">
+  <section class="card">
+    <div class="eyebrow">A little Christmas greeting</div>
+    <h1>메리 크리스마스,<br><span>윤서야!</span></h1>
+    <p class="subtitle">작은 겨울 선물 하나 놓고 갈게 🎁</p>
+    <div class="illustration" aria-label="크리스마스 트리와 펭귄, 선물 그림">
+      <div class="topper">★</div>
+      <div class="tree"></div><div class="trunk"></div>
+      <div class="ornament" style="left:43%;top:90px;color:#ffb8d0;background:#ffb8d0"></div>
+      <div class="ornament" style="left:57%;top:145px;color:#ffe7a3;background:#ffe7a3;animation-delay:.5s"></div>
+      <div class="ornament" style="left:35%;top:170px;color:#a9dfff;background:#a9dfff;animation-delay:1s"></div>
+      <div class="penguin"><div class="belly"></div><div class="eye left"></div><div class="eye right"></div><div class="beak"></div><div class="scarf"></div></div>
+      <div class="gift">🎁</div>
+    </div>
+    <div class="message">
+      올 한 해도 수고 많았어!<br>
+      크리스마스에는 맛있는 것도 많이 먹고,<br>
+      좋아하는 것들로 가득한 행복한 하루 보내길 바라. ☃️<br><br>
+      새해에는 웃을 일이 더 많아지고,<br>
+      하고 싶은 일들도 하나씩 이루어졌으면 좋겠어.<br>
+      추운 겨울 감기 조심하고, <strong>따뜻하고 즐거운 연말 보내!</strong>
+    </div>
+    <div class="wish">친구로서 보내는 작은 크리스마스 인사 ✨</div>
+    <button class="button" id="openBtn">🎄 작은 카드 열어보기</button>
+    <div class="hidden-note" id="note">
+      올해 알게 돼서 반가웠어!<br>
+      내년에도 같이 게임하고 재미있는 추억 많이 만들자. 😊<br>
+      다시 한 번 메리 크리스마스!
+    </div>
+    <div class="footer">WITH WARM WISHES · CHRISTMAS 2026</div>
+  </section>
+</main>
+<script>
+  const sky = document.getElementById('sky');
+  // 별과 눈송이는 화면 크기에 맞춰 자연스럽게 흩뿌려집니다.
+  for (let i=0; i<75; i++) {
+    const star=document.createElement('i'); star.className='star';
+    star.style.left=Math.random()*100+'%'; star.style.top=Math.random()*100+'%';
+    star.style.animationDelay=(Math.random()*3)+'s'; star.style.opacity=(.2+Math.random()*.7);
+    sky.appendChild(star);
+  }
+  for (let i=0; i<42; i++) {
+    const flake=document.createElement('i'); flake.className='snow';
+    flake.style.left=Math.random()*100+'%'; flake.style.width=(2+Math.random()*4)+'px';
+    flake.style.height=flake.style.width; flake.style.opacity=(.25+Math.random()*.65);
+    flake.style.animationDuration=(7+Math.random()*12)+'s';
+    flake.style.animationDelay=(-Math.random()*18)+'s';
+    sky.appendChild(flake);
+  }
+  document.getElementById('openBtn').addEventListener('click',()=>{
+    const note=document.getElementById('note');
+    const btn=document.getElementById('openBtn');
+    const show=note.style.display!=='block';
+    note.style.display=show?'block':'none';
+    btn.textContent=show?'💌 카드 다시 닫기':'🎄 작은 카드 열어보기';
+  });
+</script>
+</body>
+</html>
