@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111b">
+<title>For Yunseo — A Little Christmas Film</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Manrope:wght@300;400;600;700&display=swap');
+:root{--night:#07111b;--pine:#123d32;--pine2:#1b5943;--gold:#f7d77a;--cream:#fff4dc;--red:#c74b52;--ice:#b8e6f5}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:var(--night);color:var(--cream);font-family:Manrope,'Gowun Batang',serif;overflow-x:hidden}
+body{min-height:100vh}
+.scene{position:relative;min-height:100vh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 68%,#183c42 0%,#0c202c 36%,#07111b 72%)}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,15,.2),transparent 35%,rgba(2,8,15,.55));z-index:-1}
+.aurora{position:absolute;inset:-20% -10% auto;height:60%;background:linear-gradient(115deg,transparent 20%,rgba(57,149,130,.09),rgba(110,169,202,.12),transparent 72%);filter:blur(35px);transform:rotate(-9deg);animation:aurora 12s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translateX(8%) rotate(5deg);opacity:.55}}
+.stars,.snow{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:#fff7d8;border-radius:50%;opacity:.35;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.8)}}
+.snowflake{position:absolute;top:-15px;color:#eaf8ff;opacity:.7;font-size:var(--s);animation:fall var(--d) linear infinite;left:var(--x);text-shadow:0 0 8px #bcecff}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.topline{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:26px 5vw;color:#d8e7e8;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.topline .seal{display:flex;gap:10px;align-items:center}.seal-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold)}
+main{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:2vh 24px 60px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;min-height:calc(100vh - 80px)}
+.copy{padding:2rem 0 3rem;animation:reveal 1.5s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--gold);letter-spacing:.28em;font-size:10px;text-transform:uppercase;margin-bottom:24px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(42px,6vw,78px);font-weight:400;line-height:1.12;letter-spacing:-.04em;margin:0 0 18px;text-shadow:0 5px 28px #0005}
+h1 em{font-style:normal;color:#f6d889}
+.subtitle{font-family:'Gowun Batang',serif;font-size:clamp(16px,2vw,20px);color:#d8e8e4;line-height:1.9;max-width:440px}
+.rule{width:58px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:28px 0}
+.message{font-size:13px;line-height:2;color:#b9ccce;max-width:420px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{border:1px solid rgba(247,215,122,.55);background:rgba(247,215,122,.08);color:var(--cream);padding:13px 20px;border-radius:999px;font:600 11px Manrope,sans-serif;letter-spacing:.1em;cursor:pointer;transition:.3s;backdrop-filter:blur(8px)}
+.btn:hover{background:rgba(247,215,122,.2);transform:translateY(-2px);box-shadow:0 8px 28px #0003}
+.btn.primary{background:var(--gold);color:#18231e;border-color:var(--gold)}
+.btn.primary:hover{background:#ffe8a5}
+.visual{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center}
+.halo{position:absolute;width:min(78%,460px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(238,199,104,.13),rgba(81,153,151,.06) 48%,transparent 70%);filter:blur(5px);animation:halo 5s ease-in-out infinite alternate}
+@keyframes halo{to{transform:scale(1.1);opacity:.7}}
+.tree-wrap{position:relative;width:min(100%,510px);height:590px;animation:treeIn 1.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes treeIn{from{opacity:0;transform:translateY(35px) scale(.94)}to{opacity:1;transform:none}}
+.tree-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 24px rgba(0,0,0,.24))}
+.tree-sway{transform-origin:50% 88%;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.7deg)}}
+.bulb{animation:bulb 2.6s ease-in-out infinite alternate}
+.bulb:nth-of-type(2n){animation-delay:.8s}.bulb:nth-of-type(3n){animation-delay:1.5s}
+@keyframes bulb{from{opacity:.55;filter:drop-shadow(0 0 2px currentColor)}to{opacity:1;filter:drop-shadow(0 0 9px currentColor)}}
+.snow-ground{position:absolute;bottom:7%;left:4%;right:4%;height:45px;border-radius:50%;background:radial-gradient(ellipse,rgba(222,245,245,.28),rgba(222,245,245,.03) 65%,transparent);filter:blur(3px)}
+.gift{position:absolute;bottom:12%;width:94px;height:78px;filter:drop-shadow(0 9px 12px #0004);animation:giftBob 4s ease-in-out infinite}
+.gift.left{left:9%;transform:rotate(-7deg)}.gift.right{right:8%;width:78px;height:65px;animation-delay:1.3s;transform:rotate(8deg)}
+@keyframes giftBob{50%{translate:0 -5px}}
+.caption{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#e5d8b6;font-size:9px;letter-spacing:.25em;text-transform:uppercase;opacity:.7}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(2,8,14,.78);backdrop-filter:blur(14px)}
+.modal.show{display:flex;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.letter{position:relative;width:min(560px,100%);padding:clamp(28px,5vw,52px);border:1px solid rgba(247,215,122,.28);border-radius:22px;background:linear-gradient(145deg,rgba(24,50,51,.96),rgba(8,19,29,.98));box-shadow:0 30px 100px #0008;text-align:center}
+.letter:before{content:"✦";color:var(--gold);font-size:18px}
+.letter h2{font:400 30px 'Gowun Batang',serif;margin:15px 0;color:#f6d889}
+.letter p{font:16px/2 'Gowun Batang',serif;color:#e1e9dc}
+.letter .sign{font:11px Manrope,sans-serif;letter-spacing:.18em;color:#b6c7c0;margin-top:28px}
+.close{position:absolute;top:16px;right:18px;border:0;background:transparent;color:#d8e7e8;font-size:24px;cursor:pointer}
+footer{position:relative;z-index:2;text-align:center;padding:0 20px 24px;color:#81989c;font-size:9px;letter-spacing:.16em}
+@media(max-width:760px){.topline{padding:20px 6vw}main{grid-template-columns:1fr;padding:0 20px 30px;gap:0}.copy{order:2;text-align:center;padding:0 0 45px}.subtitle,.message{margin-left:auto;margin-right:auto}.rule{margin:22px auto}.actions{justify-content:center}.visual{order:1;min-height:430px}.tree-wrap{height:430px;width:min(100%,390px)}.caption{bottom:2%}.gift{bottom:10%;width:70px;height:58px}.gift.right{width:60px;height:50px}h1{font-size:clamp(40px,12vw,62px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="scene">
+ <div class="aurora"></div><div class="stars" id="stars"></div><div class="snow" id="snow"></div>
+ <header class="topline"><div class="seal"><span class="seal-dot"></span> A CHRISTMAS SHORT FILM</div><div>DECEMBER · 24</div></header>
+ <main>
+  <section class="copy">
+   <div class="eyebrow">A little winter wonderland · For Yunseo</div>
+   <h1>메리 크리스마스,<br><em>이윤서</em></h1>
+   <div class="subtitle">오늘 밤, 작은 별 하나가<br>너를 위해 반짝이고 있어.</div>
+   <div class="rule"></div>
+   <p class="message">올해의 겨울이 너에게 따뜻하고 반짝이는 기억으로 남았으면 좋겠어. 웃을 일이 가득하고, 좋아하는 것들을 마음껏 즐기는 크리스마스가 되길 바라. 멀리 있어도 이 작은 선물이 너에게 닿기를. 🎄</p>
+   <div class="actions"><button class="btn primary" id="openLetter">작은 선물 열어보기 ✨</button><button class="btn" id="snowToggle">눈 내리는 밤</button></div>
+  </section>
+  <section class="visual" aria-label="Animated illustrated Christmas tree">
+   <div class="halo"></div>
+   <div class="tree-wrap">
+    <svg class="tree-svg" viewBox="0 0 500 600" role="img" aria-label="A whimsical animated cartoon Christmas tree with glowing ornaments">
+     <defs>
+      <linearGradient id="foliage" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b7956"/><stop offset=".48" stop-color="#176044"/><stop offset="1" stop-color="#0a332b"/></linearGradient>
+      <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5ba879" stop-opacity=".7"/><stop offset="1" stop-color="#06271f" stop-opacity=".3"/></linearGradient>
+      <radialGradient id="starGold"><stop stop-color="#fff7c5"/><stop offset=".55" stop-color="#ffdf72"/><stop offset="1" stop-color="#e6a83d"/></radialGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     </defs>
+     <g class="tree-sway">
+      <!-- star topper -->
+      <circle cx="250" cy="56" r="35" fill="#f6d46d" opacity=".12" filter="url(#glow)"/>
+      <path d="M250 20 L260 43 L285 45 L266 61 L272 85 L250 72 L228 85 L234 61 L215 45 L240 43 Z" fill="url(#starGold)" stroke="#fff0ad" stroke-width="1.5" filter="url(#glow)"/>
+      <path d="M250 30 L254 48 L272 49 L258 59 L262 75 L250 66 L238 75 L242 59 L228 49 L246 48Z" fill="#fff5c4" opacity=".5"/>
+      <!-- layered stylized cartoon tree -->
+      <path d="M250 78 L180 190 Q205 181 220 192 L140 300 Q174 287 197 303 L92 424 Q150 401 182 421 L65 520 Q250 493 435 520 L318 421 Q350 401 408 424 L303 303 Q326 287 360 300 L280 192 Q295 181 320 190 Z" fill="#092d25" opacity=".5" transform="translate(8 12)"/>
+      <path d="M250 78 L180 190 Q205 181 220 192 L140 300 Q174 287 197 303 L92 424 Q150 401 182 421 L65 520 Q250 493 435 520 L318 421 Q350 401 408 424 L303 303 Q326 287 360 300 L280 192 Q295 181 320 190 Z" fill="url(#foliage)" stroke="#4b956b" stroke-width="2"/>
+      <path d="M250 80 L212 184 L225 193 L174 293 L200 302 L130 410 L183 420 L103 507 Q190 490 250 496Z" fill="url(#edge)" opacity=".65"/>
+      <path d="M250 105 Q218 165 192 186 M250 210 Q204 270 160 293 M250 325 Q195 385 125 414 M250 430 Q190 470 82 511" fill="none" stroke="#75b888" stroke-width="2" opacity=".25"/>
+      <!-- trunk -->
+      <path d="M220 485 Q250 470 280 485 L286 548 Q250 562 214 548Z" fill="#765039" stroke="#a7794e" stroke-width="2"/>
+      <path d="M236 492 L233 548 M263 490 L267 548" stroke="#4e3325" opacity=".45" stroke-width="3"/>
+      <!-- looping garland -->
+      <path d="M204 168 C300 190 198 235 292 255 C345 270 190 320 290 340 C360 365 170 400 285 425 C340 440 180 470 270 485" fill="none" stroke="#e8c76c" stroke-width="4" opacity=".8"/>
+      <path d="M204 168 C300 190 198 235 292 255 C345 270 190 320 290 340 C360 365 170 400 285 425 C340 440 180 470 270 485" fill="none" stroke="#fff0a8" stroke-width="1" opacity=".55"/>
+      <!-- ornaments -->
+      <g class="bulb" color="#ffcf70"><circle cx="211" cy="174" r="8" fill="#ffcf70"/><circle cx="208" cy="171" r="2.5" fill="#fff5d0"/></g>
+      <g class="bulb" color="#f78d9a"><circle cx="282" cy="220" r="10" fill="#e66d7d"/><circle cx="279" cy="217" r="3" fill="#ffdce0"/></g>
+      <g class="bulb" color="#9edfff"><circle cx="175" cy="280" r="9" fill="#7ac9e8"/><circle cx="172" cy="277" r="2.5" fill="#e6faff"/></g>
+      <g class="bulb" color="#ffdb73"><circle cx="300" cy="300" r="11" fill="#f2c45d"/><circle cx="296" cy="296" r="3" fill="#fff4c4"/></g>
+      <g class="bulb" color="#e7b8ff"><circle cx="130" cy="385" r="10" fill="#b995e9"/><circle cx="127" cy="382" r="3" fill="#f6eaff"/></g>
+      <g class="bulb" color="#ff9b84"><circle cx="340" cy="390" r="9" fill="#f18a72"/><circle cx="337" cy="387" r="2.5" fill="#ffe5d8"/></g>
+      <g class="bulb" color="#8fe2bd"><circle cx="210" cy="450" r="10" fill="#69c99b"/><circle cx="207" cy="447" r="3" fill="#e2fff1"/></g>
+      <g class="bulb" color="#ffdb73"><circle cx="310" cy="460" r="8" fill="#f2c45d"/><circle cx="307" cy="457" r="2.5" fill="#fff4c4"/></g>
+      <!-- tiny decorative baubles -->
+      <g fill="#f6d77c" opacity=".85"><circle cx="250" cy="145" r="3"/><circle cx="235" cy="245" r="3"/><circle cx="330" cy="330" r="3"/><circle cx="230" cy="365" r="3"/><circle cx="270" cy="405" r="3"/><circle cx="170" cy="465" r="3"/></g>
+     </g>
+    </svg>
+    <div class="snow-ground"></div>
+    <svg class="gift left" viewBox="0 0 100 80"><rect x="8" y="28" width="84" height="48" rx="5" fill="#b8474e"/><rect x="4" y="20" width="92" height="15" rx="4" fill="#d96569"/><rect x="44" y="20" width="13" height="56" fill="#f5d37a"/><path d="M50 22 C20 20 20 -2 39 3 C50 7 50 22 50 22 C50 22 52 4 69 4 C88 5 75 25 50 22Z" fill="#f5d37a"/></svg>
+    <svg class="gift right" viewBox="0 0 100 80"><rect x="8" y="28" width="84" height="48" rx="5" fill="#244f75"/><rect x="4" y="20" width="92" height="15" rx="4" fill="#3a709a"/><rect x="44" y="20" width="13" height="56" fill="#e9e4d2"/><path d="M50 22 C20 20 20 -2 39 3 C50 7 50 22 50 22 C50 22 52 4 69 4 C88 5 75 25 50 22Z" fill="#e9e4d2"/></svg>
+   </div>
+   <div class="caption">A tiny tree · A warm wish · One winter night</div>
+  </section>
+ </main>
+ <footer>MADE WITH A LITTLE CHRISTMAS MAGIC · 이윤서에게</footer>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+ <article class="letter"><button class="close" id="closeLetter" aria-label="Close">×</button>
+  <h2 id="letterTitle">작은 겨울 편지</h2>
+  <p>윤서야, 메리 크리스마스!<br><br>이 작은 페이지가 오늘 너에게<br>잠깐의 미소와 따뜻함을 선물했으면 좋겠어.<br><br>올해도 수고 많았고,<br>다가오는 날들에는 행복한 순간이 더 많기를.<br><br>반짝이는 눈처럼 예쁜 추억 많이 만들자. 🎄✨</p>
+  <div class="sign">FROM A FRIEND · WITH CHRISTMAS WISHES</div>
+ </article>
+</div>
+<script>
+const stars=document.getElementById('stars'),snow=document.getElementById('snow');
+for(let i=0;i<95;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*78+'%';s.style.animationDelay=Math.random()*4+'s';s.style.opacity=(.15+Math.random()*.6);stars.appendChild(s)}
+let snowOn=true;
+function makeSnow(){snow.innerHTML='';if(!snowOn)return;for(let i=0;i<46;i++){let f=document.createElement('span');f.className='snowflake';f.textContent=Math.random()>.5?'❄':'·';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--s',(7+Math.random()*12)+'px');f.style.setProperty('--d',(8+Math.random()*15)+'s');f.style.setProperty('--drift',(Math.random()*130-65)+'px');f.style.animationDelay=(-Math.random()*20)+'s';snow.appendChild(f)}}
+makeSnow();
+document.getElementById('snowToggle').addEventListener('click',()=>{snowOn=!snowOn;makeSnow();document.getElementById('snowToggle').textContent=snowOn?'눈 내리는 밤':'눈 잠시 멈춤'});
+const modal=document.getElementById('modal');
+document.getElementById('openLetter').addEventListener('click',()=>modal.classList.add('show'));
+document.getElementById('closeLetter').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+</script>
+</body>
+</html>
